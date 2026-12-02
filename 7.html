@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แดชบอร์ดสุขภาพ 7 วัน</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ตัวแปรสีสำหรับโหมดสว่าง (ค่าเริ่มต้น) */
+:root {
+  --bg: #f4f8fb;
+  --surface: #ffffff;
+  --ink: #2f4f4f;
+  --muted: #6b8282;
+  --line: #dbe6ee;
+  --blue: #4a90e2;
+  --sage: #5f9e8f;
+  --soft: #d9e6ff;
+  --soft-hover: #c8dcff;
+  --danger: #d9534f;
+  --overlay: rgba(20, 32, 31, 0.45);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* รองรับโหมดมืดอัตโนมัติตามการตั้งค่าของระบบ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14201f;
+    --surface: #1c2c2b;
+    --ink: #e3efec;
+    --muted: #93aba7;
+    --line: #2e4443;
+    --blue: #7ab4ff;
+    --sage: #7fc4b3;
+    --soft: #243a48;
+    --soft-hover: #2d4859;
+    --danger: #ff7b77;
+    --overlay: rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* กรณีผู้ใช้กดสลับธีมเอง */
+:root[data-theme="dark"] {
+  --bg: #14201f;
+  --surface: #1c2c2b;
+  --ink: #e3efec;
+  --muted: #93aba7;
+  --line: #2e4443;
+  --blue: #7ab4ff;
+  --sage: #7fc4b3;
+  --soft: #243a48;
+  --soft-hover: #2d4859;
+  --danger: #ff7b77;
+  --overlay: rgba(0, 0, 0, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ส่วนหัวเว็บและปุ่มควบคุม */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ปุ่มมาตรฐาน */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 38px;
+}
+
+.btn:hover {
+  border-color: var(--blue);
+  background: var(--soft);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+
+:root[data-theme="dark"] .btn-primary,
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary {
+    color: #10202b;
+    font-weight: 600;
+  }
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  background: var(--blue);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 10px;
+  min-height: 32px;
+}
+
+.btn-ghost:hover {
+  background: var(--soft);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+}
+
+.btn-danger:hover {
+  background: rgba(217, 83, 79, 0.12);
+  border-color: transparent;
+}
+
+/* การ์ดสรุปผล KPI */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: transform 0.15s ease;
+}
+
+.kpi b {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.kpi span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* หัวข้อแต่ละส่วน */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 26px 0 10px;
+  gap: 12px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* รายการกิจกรรมแต่ละวัน */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 4px 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px 1fr auto auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+
+.row:last-child {
+  border: 0;
+}
+
+.row .d {
+  font-weight: 500;
+}
+
+.row .d small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.row .a {
+  font-weight: 500;
+}
+
+.row .m {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+.rest {
+  color: var(--muted);
+  font-weight: 400 !important;
+}
+
+/* กราฟ SVG */
+.chart {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 14px 10px;
+  margin-bottom: 12px;
+}
+
+.chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart text {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 20px;
+}
+
+/* หน้าต่าง Modal สำหรับเพิ่ม/แก้ไขข้อมูล */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 8px;
+}
+
+.modal-footer-right {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* กล่องแจ้งเตือนขนาดเล็ก (Toast) */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 200;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 78px 1fr auto;
+  }
+  .row .m {
+    grid-column: 2 / 4;
+    text-align: left;
+    margin-top: -6px;
+  }
+  .row .edit-cell {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- ส่วนหัวแดชบอร์ด -->
+  <header>
+    <div>
+      <h1>แดชบอร์ดสุขภาพส่วนตัว</h1>
+      <p class="sub" id="subtitle">7–13 ก.ย. · น้ำหนักตัว 85 กก.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="btnGoals" title="ตั้งเป้าหมายการนอนและน้ำดื่ม">
+        🎯 ตั้งเป้าหมาย
+      </button>
+      <button type="button" class="btn" id="btnTheme" title="สลับโหมดสว่าง/มืด">
+        🌓 ธีม
+      </button>
+    </div>
+  </header>
+
+  <!-- การ์ดสรุปข้อมูล KPI 4 รายการ -->
+  <section class="kpis" id="kpis" aria-label="สรุปข้อมูลสุขภาพ"></section>
+
+  <!-- ส่วนแสดงรายการกิจกรรมแต่ละวัน -->
+  <div class="section-head">
+    <h2>กิจกรรมแต่ละวัน</h2>
+    <button type="button" class="btn btn-primary" id="btnAddDay">+ เพิ่มวัน</button>
+  </div>
+  <div class="panel" id="list"></div>
+
+  <!-- ส่วนแสดงกราฟแนวโน้ม -->
+  <div class="section-head">
+    <h2 id="trendTitle">แนวโน้ม 7 วัน</h2>
+  </div>
+  <div class="chart">
+    <svg id="c1" viewBox="0 0 640 220" role="img" aria-label="กราฟชั่วโมงนอน"></svg>
+  </div>
+  <div class="chart">
+    <svg id="c2" viewBox="0 0 640 220" role="img" aria-label="กราฟปริมาณน้ำที่ดื่ม"></svg>
+  </div>
+
+  <!-- หมายเหตุและการรีเซ็ตข้อมูล -->
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px;">
+    <p class="note" id="noteText" style="margin:0;">
+      วันที่ 9–13 ก.ย. เป็นข้อมูลตัวอย่าง · เส้นประคือเป้าหมาย (นอน 7 ชม., น้ำ 2.5 ลิตร)
+    </p>
+    <button type="button" class="btn btn-ghost" id="btnReset" style="font-size:0.8rem;">
+      คืนค่าข้อมูลเริ่มต้น
+    </button>
+  </div>
+</main>
+
+<!-- Modal สำหรับเพิ่ม / แก้ไขข้อมูลรายวัน -->
+<div class="modal-backdrop" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="dayModalTitle">แก้ไขข้อมูลรายวัน</h3>
+      <button type="button" class="btn btn-ghost" id="closeDayModal" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form id="dayForm" class="form-grid">
+      <input type="hidden" id="editIndex" value="-1">
+      <div class="form-row-2">
+        <div class="field">
+          <label for="inpDate">วันที่ (เช่น 14 ก.ย.)</label>
+          <input type="text" id="inpDate" required placeholder="14 ก.ย.">
+        </div>
+        <div class="field">
+          <label for="inpWeekday">วันในสัปดาห์</label>
+          <select id="inpWeekday">
+            <option value="จันทร์">จันทร์</option>
+            <option value="อังคาร">อังคาร</option>
+            <option value="พุธ">พุธ</option>
+            <option value="พฤหัสบดี">พฤหัสบดี</option>
+            <option value="ศุกร์">ศุกร์</option>
+            <option value="เสาร์">เสาร์</option>
+            <option value="อาทิตย์">อาทิตย์</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="inpAct">กิจกรรม (เว้นว่างถ้าพักผ่อน)</label>
+          <input type="text" id="inpAct" placeholder="เช่น วิ่ง, ว่ายน้ำ">
+        </div>
+        <div class="field">
+          <label for="inpMin">ระยะเวลา (นาที)</label>
+          <input type="number" id="inpMin" min="0" max="600" step="1" value="0" required>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="inpSleep">ชั่วโมงนอน (ชม.)</label>
+          <input type="number" id="inpSleep" min="0" max="24" step="0.1" value="7.0" required>
+        </div>
+        <div class="field">
+          <label for="inpWater">ปริมาณน้ำดื่ม (ลิตร)</label>
+          <input type="number" id="inpWater" min="0" max="15" step="0.1" value="2.0" required>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" id="btnDeleteDay" style="display:none;">ลบวันนี้</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn" id="cancelDayModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal สำหรับตั้งเป้าหมายและน้ำหนัก -->
+<div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="goalModalTitle">ตั้งเป้าหมายและข้อมูลส่วนตัว</h3>
+      <button type="button" class="btn btn-ghost" id="closeGoalModal" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <form id="goalForm" class="form-grid">
+      <div class="field">
+        <label for="inpWeight">น้ำหนักตัว (กก.)</label>
+        <input type="number" id="inpWeight" min="20" max="300" step="0.1" required>
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="inpSleepGoal">เป้าหมายการนอน (ชม./วัน)</label>
+          <input type="number" id="inpSleepGoal" min="1" max="16" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="inpWaterGoal">เป้าหมายน้ำดื่ม (ลิตร/วัน)</label>
+          <input type="number" id="inpWaterGoal" min="0.5" max="10" step="0.1" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button type="button" class="btn" id="cancelGoalModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกเป้าหมาย</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast แจ้งเตือน -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ข้อมูลตั้งต้นจากไฟล์เดิมครบถ้วน
+const DEFAULT_DATA = [
+  { d: "7 ก.ย.", w: "จันทร์", act: "วิ่ง", min: 30, sleep: 7.2, water: 1.8 },
+  { d: "8 ก.ย.", w: "อังคาร", act: "ปั่นจักรยาน", min: 45, sleep: 6.5, water: 1.5 },
+  { d: "9 ก.ย.", w: "พุธ", act: "", min: 0, sleep: 7.8, water: 2.2 },
+  { d: "10 ก.ย.", w: "พฤหัสบดี", act: "วิ่ง", min: 40, sleep: 7.0, water: 2.0 },
+  { d: "11 ก.ย.", w: "ศุกร์", act: "ว่ายน้ำ", min: 35, sleep: 6.8, water: 1.9 },
+  { d: "12 ก.ย.", w: "เสาร์", act: "ปั่นจักรยาน", min: 60, sleep: 8.1, water: 2.4 },
+  { d: "13 ก.ย.", w: "อาทิตย์", act: "", min: 0, sleep: 8.5, water: 2.1 }
+];
+
+const DEFAULT_SETTINGS = {
+  weight: 85,
+  sleepGoal: 7,
+  waterGoal: 2.5
+};
+
+const STORAGE_KEY_DATA = "health_dashboard_data_v1";
+const STORAGE_KEY_SETTINGS = "health_dashboard_settings_v1";
+const STORAGE_KEY_THEME = "health_dashboard_theme_v1";
+
+// สถานะของแอปพลิเคชัน
+let DATA = loadData();
+let SETTINGS = loadSettings();
+
+// โหลดข้อมูลจาก localStorage (หากไม่มีให้ใช้ค่าตั้งต้น)
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY_DATA);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn("ไม่สามารถอ่านข้อมูลจากหน่วยความจำได้:", e);
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function loadSettings() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY_SETTINGS);
+    if (saved) {
+      return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+    }
+  } catch (e) {
+    console.warn("ไม่สามารถอ่านการตั้งค่าได้:", e);
+  }
+  return { ...DEFAULT_SETTINGS };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(DATA));
+    localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(SETTINGS));
+  } catch (e) {
+    console.warn("บันทึกข้อมูลไม่สำเร็จ:", e);
+  }
+}
+
+// แสดงข้อความแจ้งเตือนสั้นๆ
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 2400);
+}
+
+// ฟังก์ชันวาดกราฟเส้น SVG
+function renderChart(id, key, goal, defaultMax, color, unit) {
+  const svg = document.getElementById(id);
+  const W = 640, H = 220, L = 38, R = 20, T = 22, B = 34;
+  const pw = W - L - R;
+  const ph = H - T - B;
+  const n = DATA.length;
+
+  // คำนวณค่าสูงสุดของแกน Y ให้ครอบคลุมทั้งข้อมูลจริงและเส้นเป้าหมาย
+  const maxDataVal = Math.max(...DATA.map(x => Number(x[key]) || 0), goal);
+  const max = maxDataVal > defaultMax ? Math.ceil(maxDataVal * 1.15) : defaultMax;
+
+  const X = i => n === 1 ? L + pw / 2 : L + pw * (i + 0.5) / n;
+  const Y = v => T + ph * (1 - v / max);
+
+  let s = "";
+
+  // เส้นตารางแนวนอน 4 ระดับ
+  for (let g = 0; g <= max; g += max / 4) {
+    const yPos = Y(g);
+    s += `<line x1="${L}" x2="${W - R}" y1="${yPos}" y2="${yPos}" stroke="var(--line)"/>`;
+    s += `<text x="${L - 6}" y="${yPos + 4}" text-anchor="end">${+g.toFixed(1)}</text>`;
+  }
+
+  // เส้นประแสดงเป้าหมาย
+  const goalY = Y(goal);
+  s += `<line x1="${L}" x2="${W - R}" y1="${goalY}" y2="${goalY}" stroke="${color}" stroke-dasharray="5 4" opacity="0.75"/>`;
+  s += `<text x="${W - R}" y="${goalY - 5}" text-anchor="end" style="fill:${color}; font-weight:500;">เป้าหมาย ${goal}</text>`;
+
+  // เส้นเชื่อมจุดข้อมูล
+  if (n > 1) {
+    const pts = DATA.map((x, i) => `${X(i)},${Y(x[key])}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+
+  // จุดข้อมูลและตัวเลขกำกับแต่ละวัน
+  DATA.forEach((x, i) => {
+    const cx = X(i);
+    const cy = Y(x[key]);
+    s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${color}" stroke="var(--surface)" stroke-width="1.5"/>`;
+    s += `<text x="${cx}" y="${cy - 10}" text-anchor="middle" style="fill:var(--ink); font-weight:500;">${x[key]}</text>`;
+    // ปรับขนาดตัวอักษรแกน X อัตโนมัติหากมีจำนวนวันเยอะ
+    const fontSize = n > 10 ? "9.5px" : "11px";
+    s += `<text x="${cx}" y="${H - 12}" text-anchor="middle" style="font-size:${fontSize};">${escapeHtml(x.d)}</text>`;
+  });
+
+  // ชื่อหน่วยแกนตั้ง
+  s += `<text x="${L}" y="12" style="font-weight:500;">${unit}</text>`;
+  svg.innerHTML = s;
+}
+
+// ป้องกัน XSS เมื่อแสดงข้อความที่ผู้ใช้กรอก
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// อัปเดตหน้าจอทั้งหมด (KPI, รายการ, กราฟ, ข้อความหัว/ท้าย)
+function renderAll() {
+  const count = DATA.length;
+  const sum = k => DATA.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+  const activeDays = DATA.filter(x => x.min > 0).length;
+  const totalMin = sum("min");
+  const avgSleep = count ? (sum("sleep") / count).toFixed(1) : "0.0";
+  const avgWater = count ? (sum("water") / count).toFixed(1) : "0.0";
+
+  // อัปเดตช่วงวันที่และน้ำหนักในส่วนหัว
+  const dateRange = count > 0
+    ? (count === 1 ? DATA[0].d : `${DATA[0].d} – ${DATA[count - 1].d}`)
+    : "ไม่มีข้อมูล";
+  document.getElementById("subtitle").textContent = `${dateRange} · น้ำหนักตัว ${SETTINGS.weight} กก.`;
+  document.getElementById("trendTitle").textContent = `แนวโน้ม ${count} วัน`;
+  document.getElementById("noteText").textContent =
+    `คลิกปุ่ม "แก้ไข" ที่รายการแต่ละวันเพื่อปรับข้อมูล · เส้นประคือเป้าหมาย (นอน ${SETTINGS.sleepGoal} ชม., น้ำ ${SETTINGS.waterGoal} ลิตร)`;
+
+  // 1. วาดการ์ด KPI 4 รายการ
+  const kpiItems = [
+    [`${activeDays} วัน`, "ออกกำลังกาย"],
+    [`${totalMin} นาที`, "เวลารวม"],
+    [`${avgSleep} ชม.`, "นอนเฉลี่ย"],
+    [`${avgWater} ลิตร`, "น้ำเฉลี่ย"]
+  ];
+  document.getElementById("kpis").innerHTML = kpiItems
+    .map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`)
+    .join("");
+
+  // 2. วาดรายการกิจกรรมแต่ละวัน
+  if (count === 0) {
+    document.getElementById("list").innerHTML =
+      `<div style="padding:20px 0; text-align:center; color:var(--muted);">ยังไม่มีบันทึกกิจกรรม กดปุ่ม "+ เพิ่มวัน" ด้านบนเพื่อเริ่มต้น</div>`;
+  } else {
+    document.getElementById("list").innerHTML = DATA.map((x, idx) => {
+      const hasActivity = x.min > 0 && x.act.trim() !== "";
+      const activityText = hasActivity
+        ? `${escapeHtml(x.act)} ${x.min} นาที`
+        : (x.min > 0 ? `ออกกำลังกาย ${x.min} นาที` : "พักผ่อน");
+
+      return `
+        <div class="row">
+          <div class="d">${escapeHtml(x.d)}<small>${escapeHtml(x.w)}</small></div>
+          <div class="a${x.min > 0 ? "" : " rest"}">${activityText}</div>
+          <div class="m">นอน ${x.sleep} ชม. · น้ำ ${x.water} ลิตร</div>
+          <div class="edit-cell" style="text-align:right;">
+            <button type="button" class="btn btn-ghost" onclick="openEditDay(${idx})" aria-label="แก้ไขวันที่ ${escapeHtml(x.d)}">
+              แก้ไข
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // 3. วาดกราฟเส้น SVG ทั้ง 2 กราฟ
+  renderChart("c1", "sleep", SETTINGS.sleepGoal, 10, "var(--blue)", "ชั่วโมงนอน");
+  renderChart("c2", "water", SETTINGS.waterGoal, 3, "var(--sage)", "น้ำที่ดื่ม (ลิตร)");
+}
+
+// --- การจัดการ Modal เพิ่ม/แก้ไขข้อมูลรายวัน ---
+const dayModal = document.getElementById("dayModal");
+const dayForm = document.getElementById("dayForm");
+
+function openAddDay() {
+  document.getElementById("dayModalTitle").textContent = "เพิ่มบันทึกวันใหม่";
+  document.getElementById("editIndex").value = "-1";
+  document.getElementById("btnDeleteDay").style.display = "none";
+
+  // เดาวันที่และวันในสัปดาห์ถัดไปให้อัตโนมัติเพื่อความสะดวก
+  const weekdays = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์", "อาทิตย์"];
+  let nextDate = "";
+  let nextWeek = "จันทร์";
+  if (DATA.length > 0) {
+    const last = DATA[DATA.length - 1];
+    const wIdx = weekdays.indexOf(last.w);
+    if (wIdx !== -1) nextWeek = weekdays[(wIdx + 1) % 7];
+    const match = last.d.match(/^(\d+)\s*(.*)$/);
+    if (match) {
+      nextDate = `${parseInt(match[1], 10) + 1} ${match[2]}`;
+    }
+  }
+
+  document.getElementById("inpDate").value = nextDate;
+  document.getElementById("inpWeekday").value = nextWeek;
+  document.getElementById("inpAct").value = "";
+  document.getElementById("inpMin").value = 0;
+  document.getElementById("inpSleep").value = SETTINGS.sleepGoal;
+  document.getElementById("inpWater").value = SETTINGS.waterGoal;
+
+  dayModal.classList.add("open");
+  document.getElementById("inpDate").focus();
+}
+
+window.openEditDay = function(index) {
+  const item = DATA[index];
+  if (!item) return;
+
+  document.getElementById("dayModalTitle").textContent = `แก้ไขข้อมูล (${item.d})`;
+  document.getElementById("editIndex").value = String(index);
+  document.getElementById("btnDeleteDay").style.display = DATA.length > 1 ? "inline-flex" : "none";
+
+  document.getElementById("inpDate").value = item.d;
+  document.getElementById("inpWeekday").value = item.w;
+  document.getElementById("inpAct").value = item.act;
+  document.getElementById("inpMin").value = item.min;
+  document.getElementById("inpSleep").value = item.sleep;
+  document.getElementById("inpWater").value = item.water;
+
+  dayModal.classList.add("open");
+  document.getElementById("inpAct").focus();
+};
+
+function closeDayModal() {
+  dayModal.classList.remove("open");
+}
+
+dayForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const idx = parseInt(document.getElementById("editIndex").value, 10);
+  const actVal = document.getElementById("inpAct").value.trim();
+  const minVal = Math.max(0, parseInt(document.getElementById("inpMin").value, 10) || 0);
+
+  const entry = {
+    d: document.getElementById("inpDate").value.trim() || "ไม่ระบุ",
+    w: document.getElementById("inpWeekday").value,
+    act: minVal > 0 ? (actVal || "ออกกำลังกาย") : "",
+    min: minVal,
+    sleep: Math.max(0, parseFloat(document.getElementById("inpSleep").value) || 0),
+    water: Math.max(0, parseFloat(document.getElementById("inpWater").value) || 0)
+  };
+
+  if (idx >= 0 && idx < DATA.length) {
+    DATA[idx] = entry;
+    showToast(`อัปเดตข้อมูลวันที่ ${entry.d} เรียบร้อย`);
+  } else {
+    DATA.push(entry);
+    showToast(`เพิ่มข้อมูลวันที่ ${entry.d} เรียบร้อย`);
+  }
+
+  saveState();
+  renderAll();
+  closeDayModal();
+});
+
+document.getElementById("btnDeleteDay").addEventListener("click", function() {
+  const idx = parseInt(document.getElementById("editIndex").value, 10);
+  if (idx >= 0 && idx < DATA.length && DATA.length > 1) {
+    const removed = DATA.splice(idx, 1)[0];
+    saveState();
+    renderAll();
+    closeDayModal();
+    showToast(`ลบข้อมูลวันที่ ${removed.d} แล้ว`);
+  }
+});
+
+// --- การจัดการ Modal ตั้งเป้าหมาย ---
+const goalModal = document.getElementById("goalModal");
+const goalForm = document.getElementById("goalForm");
+
+function openGoalModal() {
+  document.getElementById("inpWeight").value = SETTINGS.weight;
+  document.getElementById("inpSleepGoal").value = SETTINGS.sleepGoal;
+  document.getElementById("inpWaterGoal").value = SETTINGS.waterGoal;
+  goalModal.classList.add("open");
+  document.getElementById("inpSleepGoal").focus();
+}
+
+function closeGoalModal() {
+  goalModal.classList.remove("open");
+}
+
+goalForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+  SETTINGS.weight = Math.max(20, parseFloat(document.getElementById("inpWeight").value) || 85);
+  SETTINGS.sleepGoal = Math.max(1, parseFloat(document.getElementById("inpSleepGoal").value) || 7);
+  SETTINGS.waterGoal = Math.max(0.5, parseFloat(document.getElementById("inpWaterGoal").value) || 2.5);
+
+  saveState();
+  renderAll();
+  closeGoalModal();
+  showToast("บันทึกเป้าหมายเรียบร้อยแล้ว");
+});
+
+// --- การจัดการสลับธีม Light / Dark ---
+function initTheme() {
+  const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+}
+
+document.getElementById("btnTheme").addEventListener("click", function() {
+  const root = document.documentElement;
+  const currentAttr = root.getAttribute("data-theme");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const isCurrentlyDark = currentAttr === "dark" || (!currentAttr && systemDark);
+  const nextTheme = isCurrentlyDark ? "light" : "dark";
+
+  root.setAttribute("data-theme", nextTheme);
+  localStorage.setItem(STORAGE_KEY_THEME, nextTheme);
+  showToast(nextTheme === "dark" ? "เปลี่ยนเป็นโหมดมืด" : "เปลี่ยนเป็นโหมดสว่าง");
+});
+
+// ปุ่มคืนค่าเริ่มต้น
+document.getElementById("btnReset").addEventListener("click", function() {
+  DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  SETTINGS = { ...DEFAULT_SETTINGS };
+  saveState();
+  renderAll();
+  showToast("คืนค่าข้อมูลเริ่มต้น 7–13 ก.ย. เรียบร้อย");
+});
+
+// ผูก Event ปุ่มต่างๆ และปิด Modal เมื่อคลิกพื้นหลังหรือกด ESC
+document.getElementById("btnAddDay").addEventListener("click", openAddDay);
+document.getElementById("closeDayModal").addEventListener("click", closeDayModal);
+document.getElementById("cancelDayModal").addEventListener("click", closeDayModal);
+dayModal.addEventListener("click", e => { if (e.target === dayModal) closeDayModal(); });
+
+document.getElementById("btnGoals").addEventListener("click", openGoalModal);
+document.getElementById("closeGoalModal").addEventListener("click", closeGoalModal);
+document.getElementById("cancelGoalModal").addEventListener("click", closeGoalModal);
+goalModal.addEventListener("click", e => { if (e.target === goalModal) closeGoalModal(); });
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeDayModal();
+    closeGoalModal();
+  }
+});
+
+// เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+initTheme();
+renderAll();
+</script>
+</body>
+</html>
